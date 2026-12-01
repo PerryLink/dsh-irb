@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: एक नैतिकता आवेदन को आइटम-दर-आइटम जाँचा गया — सहमति उपस्थित, नाबालिगों का assent और पशु नैतिकता वैकल्पिक रूप से अनुपस्थित और skipped के रूप में दर्ज — दाईं ओर 14/18 विश्लेषण और सलाहकारी जोखिम स्तर">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: एक नैतिकता आवेदन को आइटम-दर-आइटम जाँचा गया — सहमति उपस्थित, नाबालिगों का assent और पशु नैतिकता वैकल्पिक रूप से अनुपस्थित और skipped के रूप में दर्ज — दाईं ओर 14/18 विश्लेषण और सलाहकारी जोखिम स्तर">
 </picture>
 
 # dsh-irb
@@ -27,8 +27,8 @@
 - **`irb_export`** — Markdown (आइटम तालिका, जोखिम तालिका, सुरक्षा उपाय) + SARIF 2.1.0, और आवेदन जाँचे जाने पर REP साक्ष्य भी।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb संरचना: आवेदन का टेक्स्ट या वर्कस्पेस पथ containment जाँच के साथ पढ़ा जाता है, 18 कीवर्ड आइटमों पर जाँचा जाता है, pass, warn और skipped के साथ REP checks[] के रूप में दर्ज होता है, सलाहकारी जोखिम स्तर के साथ जोड़ा जाता है, और Markdown तथा SARIF 2.1.0 में निर्यात होता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb संरचना: आवेदन का टेक्स्ट या वर्कस्पेस पथ containment जाँच के साथ पढ़ा जाता है, 18 कीवर्ड आइटमों पर जाँचा जाता है, pass, warn और skipped के साथ REP checks[] के रूप में दर्ज होता है, सलाहकारी जोखिम स्तर के साथ जोड़ा जाता है, और Markdown तथा SARIF 2.1.0 में निर्यात होता है">
 </picture>
 
 *संरचना: पढ़ें → जाँचें → निर्यात करें; `checks[]` और सलाहकारी `risk` दो आउटपुट हैं, और अनुपस्थित वैकल्पिक आइटम `code: not_applicable` के साथ `skipped` रहता है, कभी pass नहीं। आरेख के अंदर के टोकन लेबल असली टूल, आइटम और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-irb
 
 ## मूल्यांकन
 
-![dsh-irb टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 चेकलिस्ट टेस्ट, 7 रनटाइम और टूल टेस्ट तथा माउंट कॉन्ट्रैक्ट सभी पास](docs/assets/dsh-irb-demo.gif)
+![dsh-irb टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 चेकलिस्ट टेस्ट, 7 रनटाइम और टूल टेस्ट तथा माउंट कॉन्ट्रैक्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को असली `pnpm test` का आउटपुट (3 टेस्ट फ़ाइलें)। इस प्लगइन में CLI नहीं है, इसलिए उसका अपना टेस्ट सूट ही रन है — चेकलिस्ट, सलाहकारी जोखिम, REP रिकॉर्ड और निर्यात।*
 

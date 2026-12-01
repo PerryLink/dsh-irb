@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: uma solicitação de ética verificada item a item — consentimento presente, assentimento de menores e ética animal ausentes como opcionais e registrados como skipped — com a análise 14/18 e o nível de risco orientativo à direita">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: uma solicitação de ética verificada item a item — consentimento presente, assentimento de menores e ética animal ausentes como opcionais e registrados como skipped — com a análise 14/18 e o nível de risco orientativo à direita">
 </picture>
 
 # dsh-irb
@@ -27,8 +27,8 @@
 - **`irb_export`** — Markdown (tabela de itens, tabela de risco, salvaguardas) + SARIF 2.1.0, além de evidência REP quando a solicitação é verificada.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb estrutura: o texto da solicitação ou um caminho do espaço de trabalho é lido com verificações de contenção, confrontado com 18 itens de palavras-chave, registrado como checks[] de REP com pass, warn e skipped, combinado com o nível de risco orientativo e exportado para Markdown e SARIF 2.1.0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb estrutura: o texto da solicitação ou um caminho do espaço de trabalho é lido com verificações de contenção, confrontado com 18 itens de palavras-chave, registrado como checks[] de REP com pass, warn e skipped, combinado com o nível de risco orientativo e exportado para Markdown e SARIF 2.1.0">
 </picture>
 
 *Estrutura: ler → verificar → exportar; `checks[]` e o `risk` orientativo são as duas saídas, e um item opcional ausente fica como `skipped` com `code: not_applicable`, nunca como pass. Os rótulos internos do diagrama são os nomes reais de ferramentas, itens e campos, então a mesma imagem serve aos cinco idiomas.*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-irb
 
 ## Avaliação
 
-![conjunto de testes do dsh-irb: uma execução real dos 3 arquivos de teste — 6 testes da lista de verificação, 7 testes de execução e ferramentas e o contrato de montagem passam](docs/assets/dsh-irb-demo.gif)
+![conjunto de testes do dsh-irb: uma execução real dos 3 arquivos de teste — 6 testes da lista de verificação, 7 testes de execução e ferramentas e o contrato de montagem passam](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
 *Animado: a saída real de `pnpm test` em 2026-11-21 (3 arquivos de teste). O plugin não tem CLI, então seu próprio conjunto de testes é a execução — lista de verificação, risco orientativo, registro REP e exportação.*
 

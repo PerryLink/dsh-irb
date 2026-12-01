@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-irb-hero-zh-light.webp" width="100%" alt="dsh-irb 配图：一份伦理申请被逐项核对——知情同意已具备，未成年人赞同与动物伦理为可选缺失并记为 skipped；右侧是 14/18 的清单结果与建议性风险等级">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-zh-light.webp" width="100%" alt="dsh-irb 配图：一份伦理申请被逐项核对——知情同意已具备，未成年人赞同与动物伦理为可选缺失并记为 skipped；右侧是 14/18 的清单结果与建议性风险等级">
 </picture>
 
 # dsh-irb
@@ -27,8 +27,8 @@
 - **`irb_export`** — Markdown（条目表、风险表、保障措施）+ SARIF 2.1.0；检查申请时还会写入 REP 证据。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb 结构图：申请文本或工作区内路径经包含性校验读入，按 18 项关键词逐项检查，记入带 pass、warn、skipped 的 REP checks[]，再结合建议性风险等级，导出 Markdown 与 SARIF 2.1.0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb 结构图：申请文本或工作区内路径经包含性校验读入，按 18 项关键词逐项检查，记入带 pass、warn、skipped 的 REP checks[]，再结合建议性风险等级，导出 Markdown 与 SARIF 2.1.0">
 </picture>
 
 *结构：读取 → 检查 → 导出；`checks[]` 与建议性的 `risk` 是两条输出，可选缺失项记为 `skipped` 并带 `code: not_applicable`，绝不算作 pass。图内只有工具名、条目名与字段名，五语共用同一张结构图。*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-irb
 
 ## 评测
 
-![dsh-irb 测试套件：3 个测试文件的真实运行——6 项清单测试、7 项运行时与工具测试、挂载契约全部通过](docs/assets/dsh-irb-demo.gif)
+![dsh-irb 测试套件：3 个测试文件的真实运行——6 项清单测试、7 项运行时与工具测试、挂载契约全部通过](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
 *动图是 2026-11-21 真实 `pnpm test` 的输出（3 个测试文件）。该插件没有 CLI，因此用它自己的测试套件作为一次真实运行——清单、建议性风险、REP 记录与导出。*
 

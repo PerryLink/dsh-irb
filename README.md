@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: an ethics application checked item by item — consent present, assent for minors and animal ethics missing as optional and recorded as skipped — with the 14/18 analysis and the advisory risk level on the right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: an ethics application checked item by item — consent present, assent for minors and animal ethics missing as optional and recorded as skipped — with the 14/18 analysis and the advisory risk level on the right">
 </picture>
 
 # dsh-irb
@@ -29,8 +29,8 @@
 - **`irb_export`** — Markdown (item table, risk table, safeguards) + SARIF 2.1.0, plus REP evidence when the application is checked.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-irb-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb structure: application text or a workspace path is read with containment checks, checked against 18 keyword items, recorded as REP checks[] with pass, warn and skipped, combined with the advisory risk level, then exported to Markdown and SARIF 2.1.0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-flow-v5-light.svg" width="100%" alt="dsh-irb structure: application text or a workspace path is read with containment checks, checked against 18 keyword items, recorded as REP checks[] with pass, warn and skipped, combined with the advisory risk level, then exported to Markdown and SARIF 2.1.0">
 </picture>
 
 *Structure: read → check → export; `checks[]` and the advisory `risk` are the two outputs, and a missing optional item is `skipped` with `code: not_applicable`, never a pass. The token labels inside the diagram are the real tool, item and field names, so the same picture serves all five languages.*
@@ -112,7 +112,7 @@ dsh --profile <name> --dump-config | grep dsh-irb
 
 ## Evaluation
 
-![dsh-irb test suite: a real run of the 3 test files — 6 checklist tests, 7 runtime and tool tests and the mount contract all pass](docs/assets/dsh-irb-demo.gif)
+![dsh-irb test suite: a real run of the 3 test files — 6 checklist tests, 7 runtime and tool tests and the mount contract all pass](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
 *Animated: the real `pnpm test` output on 2026-11-21 (3 test files). The plugin has no CLI, so its own suite is the run — checklist, advisory risk, REP record and export.*
 
