@@ -7,7 +7,7 @@
 
 # dsh-irb
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **Assemble the ethics application before the committee does — and know which core statements are still missing.**
 
@@ -113,6 +113,8 @@ dsh --profile <name> --dump-config | grep dsh-irb
 ## Evaluation
 
 ![dsh-irb test suite: a real run of the 3 test files — 6 checklist tests, 7 runtime and tool tests and the mount contract all pass](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` output on 2026-11-21 (3 test files). The plugin has no CLI, so its own suite is the run — checklist, advisory risk, REP record and export.*
 

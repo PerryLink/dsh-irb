@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-irb
 
 ## मूल्यांकन
 
-![dsh-irb टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 चेकलिस्ट टेस्ट, 7 रनटाइम और टूल टेस्ट तथा माउंट कॉन्ट्रैक्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
+![dsh-irb टेस्ट सूट: 3 टेस्ट फ़ाइलों का इलस्ट्रेटिव मॉकअप — 6 चेकलिस्ट टेस्ट, 7 रनटाइम और टूल टेस्ट तथा माउंट कॉन्ट्रैक्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को असली `pnpm test` का आउटपुट (3 टेस्ट फ़ाइलें)। इस प्लगइन में CLI नहीं है, इसलिए उसका अपना टेस्ट सूट ही रन है — चेकलिस्ट, सलाहकारी जोखिम, REP रिकॉर्ड और निर्यात।*
 
