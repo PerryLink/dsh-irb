@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: una solicitud de ética revisada punto por punto — consentimiento presente, asentimiento de menores y ética animal ausentes como opcionales y registrados como skipped — con el análisis 14/18 y el nivel de riesgo orientativo a la derecha">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-irb: la llamada irb_export expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>la lista de 18 elementos acierta 18/18 con 0 esenciales ausentes; el nivel de riesgo orientativo es greater_than_minimal (participantes vulnerables, menores, temas sensibles) con 3 salvaguardas recomendadas; la lista Markdown + SARIF está exportada. Una lista de partida, no una decisión del comité.</sub>
 
 # dsh-irb
+
+Versión actual `0.1.11`.
 
 **Prepara la solicitud de ética antes de que lo haga el comité — y sabe qué declaraciones esenciales siguen faltando.**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-irb
 - El texto de la solicitud son datos; el contenido con forma de instrucción nunca se ejecuta.
 
 ## Evaluación
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-irb-tool-card-2026-12-13.png`: la salida real de la herramienta se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; este repositorio no incluye `samples/quickstart`, así que la entrada es la entrada legal mínima construida a partir del esquema de la herramienta y el README, marcada `input_constructed: true` en el spec; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 ![conjunto de pruebas de dsh-irb: una mockup ilustrativo (salida real renderizada) de los 3 archivos de prueba — 6 pruebas de la lista de comprobación, 7 pruebas de tiempo de ejecución y herramientas y el contrato de montaje pasan](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 

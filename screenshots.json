@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/assets/dsh-irb-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-irb real tool-result card: the irb_export call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the irb_export tool result from a fixture session built with the plugin's real output on a constructed synthetic ethics application — 18/18 checklist coverage, 0 core items missing, advisory risk greater_than_minimal (vulnerable participants, minors, sensitive topics) with 3 advised safeguards and the Markdown + SARIF export. Not a mockup.",
+    "real": true,
+    "input_constructed": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:59:48.974Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-w/toolview-irb-20261213/session.v4.jsonl",
+    "session_id": "toolview-irb-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-w/scripts/capture-real-w.mjs <token-url-file> toolview-irb-20261213 irb_export docs/assets/dsh-irb-tool-card-2026-12-13.png facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"irb_export\"]",
+      "card_state_ok": "[data-tool=\"irb_export\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"irb_export\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (irb_check → irb_risk → irb_export); the capture expands the [data-tool=\"irb_export\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"irb_export\", the export title \"Ethics application checklist — adolescent wearable sleep study\" and the real analysis object from irb_check",
+      "output is the tool's real render() text starting \"# Ethics application checklist\", with \"**Coverage:** 18/18 (100%) · **core items missing:** 0\" and \"**Risk (advisory):** greater_than_minimal — vulnerable participants, minors, sensitive topics\"",
+      "the output contains the real safeguard table and item table, e.g. \"| vulnerable participants | extra consent/assent procedures and independent oversight |\" and \"| Protocol title | present |  |\"",
+      "the same fixture session contains the real irb_check (\"18/18 (100%); core items missing 0\") and irb_risk (\"greater_than_minimal … 3 safeguard(s) advised\") outputs",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "636fc2f118ba24a2d39e1a28c18f763c08fa7ca1467385f9547a6f46c7bfdb3c",
+    "image_bytes": 103644
+  }
+]

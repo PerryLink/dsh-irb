@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: एक नैतिकता आवेदन को आइटम-दर-आइटम जाँचा गया — सहमति उपस्थित, नाबालिगों का assent और पशु नैतिकता वैकल्पिक रूप से अनुपस्थित और skipped के रूप में दर्ज — दाईं ओर 14/18 विश्लेषण और सलाहकारी जोखिम स्तर">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-tool-card-2026-12-13.png" width="100%" alt="dsh-irb का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में irb_export कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>18-आइटम चेकलिस्ट 18/18 मिलती है और 0 मुख्य आइटम अनुपस्थित हैं; सलाहकारी जोखिम स्तर greater_than_minimal (संवेदनशील समूह, नाबालिग, संवेदनशील विषय) है और 3 सुरक्षा-उपाय सुझाए गए हैं; Markdown + SARIF चेकलिस्ट निर्यात हो चुकी है। यह स्टार्टर चेकलिस्ट है, IRB निर्णय नहीं।</sub>
 
 # dsh-irb
+
+वर्तमान संस्करण `0.1.11`।
 
 **समिति से पहले नैतिकता आवेदन तैयार करें — और जानें कि कौन-से मुख्य कथन अभी भी अनुपस्थित हैं।**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-irb
 - आवेदन का टेक्स्ट डेटा है; निर्देश जैसी सामग्री कभी निष्पादित नहीं होती।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-irb-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए इनपुट टूल स्कीमा और README से बनाया गया न्यूनतम वैध इनपुट है और spec में `input_constructed: true` के रूप में चिह्नित है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ![dsh-irb टेस्ट सूट: 3 टेस्ट फ़ाइलों का इलस्ट्रेटिव मॉकअप — 6 चेकलिस्ट टेस्ट, 7 रनटाइम और टूल टेस्ट तथा माउंट कॉन्ट्रैक्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 

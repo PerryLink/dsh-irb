@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-en-light.webp" width="100%" alt="dsh-irb: an ethics application checked item by item — consent present, assent for minors and animal ethics missing as optional and recorded as skipped — with the 14/18 analysis and the advisory risk level on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-tool-card-2026-12-13.png" width="100%" alt="dsh-irb real tool-result card: the irb_export call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>the 18-item checklist hits 18/18 with 0 core items missing; the advisory risk level is greater_than_minimal (vulnerable participants, minors, sensitive topics) with 3 advised safeguards; the Markdown + SARIF checklist is exported. A starter checklist, not an IRB decision.</sub>
 
 # dsh-irb
 
-当前版本 `0.1.9`。
+当前版本 `0.1.11`。
 
 **Assemble the ethics application before the committee does — and know which core statements are still missing.**
 
@@ -111,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-irb
 - The application text is data; instruction-like content is never executed.
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-irb-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 ![dsh-irb test suite: a real run of the 3 test files — 6 checklist tests, 7 runtime and tool tests and the mount contract all pass](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 

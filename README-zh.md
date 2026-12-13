@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-hero-zh-light.webp" width="100%" alt="dsh-irb 配图：一份伦理申请被逐项核对——知情同意已具备，未成年人赞同与动物伦理为可选缺失并记为 skipped；右侧是 14/18 的清单结果与建议性风险等级">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-tool-card-2026-12-13.png" width="100%" alt="dsh-irb 真实工具结果卡片：DeepSeek Harness Web UI 中 irb_export 工具调用展开后的输入参数与真实输出">
+
+<sub>18 项清单命中 18/18、核心缺失 0；提示性风险等级 greater_than_minimal（弱势群体、未成年人、敏感议题），建议 3 项保障措施；Markdown + SARIF 清单已导出。这是起步清单，不是伦理委员会的决定。</sub>
 
 # dsh-irb
+
+当前版本 `0.1.11`。
 
 **赶在伦理委员会之前把申请材料准备好——并知道哪些核心陈述还缺着。**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-irb
 - 申请文本视为数据；指令性内容永远不会被执行。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-irb-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ![dsh-irb 测试套件：3 个测试文件的真实运行——6 项清单测试、7 项运行时与工具测试、挂载契约全部通过](https://raw.githubusercontent.com/PerryLink/dsh-irb/main/docs/assets/dsh-irb-demo.gif)
 
