@@ -130,6 +130,8 @@ export class IrbRuntime {
     } else {
       const file = await this.resolveFile(request.path!)
       if (/\.(docx?|pdf)$/iu.test(file.id)) throw new IrbError('UNSUPPORTED_FILE', 'docx/pdf is not parsed here; convert to .md/.txt (PDF text: dsh-doc-anchor)')
+      const info = await stat(file.absolute)
+      if (info.size > this.config.maxChars * 4) throw new IrbError('TOO_LARGE', `application file is ${info.size} bytes, above the ${this.config.maxChars * 4}-byte read cap for ${this.config.maxChars} characters`)
       text = await readFile(file.absolute, 'utf8')
       if (text.length > this.config.maxChars) throw new IrbError('TOO_LARGE', `application is ${text.length} characters, the cap is ${this.config.maxChars}`)
       sourceRef = { kind: 'file', id: file.id, retrievedAt: this.iso() }

@@ -39,6 +39,14 @@ describe('checklist', () => {
     expect(analysis.findings.find(finding => finding.id === 'animal')?.status).toBe('missing')
   })
 
+  it('does not treat children\'s informed consent as an assent process', () => {
+    const analysis = analyzeIrb('本研究纳入儿童受试者，采用儿童知情同意流程，由父母签署知情同意书。\n')
+    expect(analysis.findings.find(finding => finding.id === 'consent')?.status).toBe('present')
+    expect(analysis.findings.find(finding => finding.id === 'assent')?.status).toBe('missing')
+    const assent = analyzeIrb('对 8 岁以上儿童提供适龄的赞同流程，儿童本人同意参与研究。\n')
+    expect(assent.findings.find(finding => finding.id === 'assent')?.status).toBe('present')
+  })
+
   it('rejects empty text', () => {
     expect(() => analyzeIrb('   ')).toThrow(RangeError)
   })

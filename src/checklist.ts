@@ -26,7 +26,7 @@ export const IRB_ITEMS: readonly IrbItem[] = [
   { id: 'participants', label: 'Participants and eligibility', patterns: [/受试者|研究对象|纳入标准|排除标准|eligib|participants/iu], advice: 'give eligibility criteria and the target sample size', core: true },
   { id: 'recruitment', label: 'Recruitment', patterns: [/招募|recruit/iu], advice: 'describe how participants are approached', core: true },
   { id: 'consent', label: 'Informed consent process', patterns: [/知情同意|informed consent|consent form|同意书/iu], advice: 'describe who obtains consent, when, and how capacity is assessed', core: true },
-  { id: 'assent', label: 'Assent for minors', patterns: [/\bassent\b|(?:儿童|未成年).{0,40}(?:同意|赞同)/iu], advice: 'for minors, include an age-appropriate assent process', core: false },
+  { id: 'assent', label: 'Assent for minors', patterns: [/\bassent\b|(?:儿童|未成年).{0,40}(?:赞同|本人同意|自己同意|同意参与|同意参加)/iu], advice: 'for minors, include an age-appropriate assent process', core: false },
   { id: 'risks', label: 'Risks and mitigation', patterns: [/风险|risk|不良事件|adverse/iu], advice: 'list physical, psychological, social and economic risks and how they are minimised', core: true },
   { id: 'benefits', label: 'Benefits', patterns: [/受益|benefit/iu], advice: 'state direct and societal benefits without overclaiming', core: false },
   { id: 'confidentiality', label: 'Confidentiality and data protection', patterns: [/保密|confidential|数据保护|data protection|个人信息/iu], advice: 'describe de-identification, storage, access control and transfer', core: true },

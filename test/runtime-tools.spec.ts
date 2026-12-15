@@ -61,6 +61,7 @@ describe('runtime', () => {
     await expect(runtime().check({ path: 'application.pdf' })).rejects.toMatchObject({ code: 'UNSUPPORTED_FILE' })
     const tiny = new IrbRuntime({ config: resolveConfig({ workspaceRoot: workspace, root: store, maxChars: 10 }), now: () => AT })
     await expect(tiny.check({ text: TEXT })).rejects.toMatchObject({ code: 'TOO_LARGE' })
+    await expect(tiny.check({ path: 'application.md' })).rejects.toMatchObject({ code: 'TOO_LARGE' })
     await expect(runtime().check({ text: '   ' })).rejects.toMatchObject({ code: 'INVALID_INPUT' })
   })
 })
