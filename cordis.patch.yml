@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Keyword checklist only: not an IRB decision.
 - insert:
-    - id: dsh-irb
+    - id: perrylink-irb
       name: dsh-irb
       config:
         enabled: true
