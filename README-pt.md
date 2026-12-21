@@ -6,7 +6,7 @@
 
 # dsh-irb
 
-Versão atual `0.1.14`.
+Versão atual `0.1.15`.
 
 **Prepare a solicitação de ética antes que o comitê o faça — e saiba quais declarações essenciais ainda faltam.**
 

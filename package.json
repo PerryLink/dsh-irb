@@ -1,6 +1,6 @@
 {
   "name": "dsh-irb",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Ethics-application checklist for DeepSeek Harness: 18-item keyword checklist (consent, risks, confidentiality, vulnerable groups, biosafety, conflicts, etc.), advisory risk level and safeguards from flags, Markdown/SARIF export and REP evidence. Not IRB/legal advice.",
   "author": "PerryLink contributors",
   "repository": {
