@@ -16,7 +16,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { analyzeIrb, type IrbAnalysis } from './analyze.ts'
 import { assessRisk, type RiskAnswers, type RiskResult } from './checklist.ts'
