@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "IRB Checklist",
-    "description": "Assemble the ethics application before the committee does — and know which core statements are still missing."
+    "title": "Ethics Application Checklist",
+    "description": "Pre-submission 18-item keyword checklist for research ethics applications with structured risk factors, advised safeguards, REP v1 evidence, and Markdown/SARIF 2.1.0 exports.",
+    "detail": "Provides offline irb_check, irb_risk, and irb_export tools to locate informed consent, privacy, vulnerable-group, and biosafety statements with actionable gap advice."
   }
 }

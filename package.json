@@ -1,7 +1,7 @@
 {
   "name": "dsh-irb",
   "version": "0.1.16",
-  "description": "Ethics-application checklist for DeepSeek Harness: 18-item keyword checklist (consent, risks, confidentiality, vulnerable groups, biosafety, conflicts, etc.), advisory risk level and safeguards from flags, Markdown/SARIF export and REP evidence. Not IRB/legal advice.",
+  "description": "Ethics-application pre-submission checklist for DeepSeek Harness: 18-item keyword checklist covering consent, risks, confidentiality, vulnerable groups, and biosafety, plus advisory risk levels, safeguards, REP v1 evidence, and Markdown/SARIF exports.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -32,6 +32,7 @@
     "README-zh.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
@@ -45,14 +46,14 @@
     }
   },
   "keywords": [
-    "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "research",
     "ethics",
     "irb",
     "consent",
-    "risk"
+    "risk",
+    "checklist"
   ],
   "engines": {
     "node": ">=24.9.0 <25",
