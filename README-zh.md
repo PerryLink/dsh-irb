@@ -26,6 +26,8 @@ dsh plugin --profile <name> add dsh-research-core dsh-irb
 
 对伦理申请文本（`.md`/`.txt`）调用 `irb_check` 检查核心陈述覆盖情况，使用 `irb_risk` 评估研究风险因子与保障建议，最后用 `irb_export` 导出 Markdown 与 SARIF 2.1.0 报告。
 
+**首跑对话示例**：*「用 `irb_check` 检查 `ethics-draft.md` 的 18 项伦理清单，并用 `irb_risk` 评估人类问卷研究的风险等级与保障建议，列出缺失的必填项。」*
+
 ## 核心能力
 
 - **18 项伦理申请清单（`irb_check`）**：核查方案标题、PI/联系方式、研究目的、设计、受试者/纳入标准、招募、知情同意、未成年人同意、风险、受益、保密与数据保护、弱势群体、补偿、利益冲突、数据保存、成果传播、动物伦理（3Rs）与生物安全/人类样本。

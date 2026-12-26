@@ -26,6 +26,8 @@ dsh plugin --profile <name> add dsh-research-core dsh-irb
 
 Run `irb_check` on your ethics application (`.md`/`.txt`), evaluate study risk factors with `irb_risk`, and export a submission-ready Markdown + SARIF summary with `irb_export`.
 
+**First-run chat prompt:** *"Run `irb_check` on `ethics-draft.md`, evaluate study risks with `irb_risk` for human survey participants, and list any missing required items."*
+
 ## Core Capabilities
 
 - **18-Item Ethics Checklist (`irb_check`)**: Checks protocol title, PI/contact, purpose, design, participants/eligibility, recruitment, informed consent, assent for minors, risks, benefits, confidentiality/data protection, vulnerable groups, compensation, conflicts of interest, data retention, dissemination, animal ethics (3Rs), and biosafety/human samples.
