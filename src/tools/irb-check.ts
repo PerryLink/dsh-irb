@@ -34,6 +34,7 @@ export function makeIrbCheckTool(runtime: IrbRuntime) {
       '',
       'Keyword presence only: this is not an adequacy judgement and not an IRB decision.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       text: { type: 'string', description: 'Application text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative .md/.txt application.' },
@@ -47,7 +48,8 @@ export function makeIrbCheckTool(runtime: IrbRuntime) {
         return [{ type: 'text', text: `irb_check: ${result.analysis.present}/${result.analysis.total} (${(result.analysis.coverage * 100).toFixed(0)}%); core items missing ${result.analysis.coreMissing.length}` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'irb_check aborted' } }
       if (typeof args !== 'object' || args === null) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass text or path' } }
       }

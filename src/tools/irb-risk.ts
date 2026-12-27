@@ -32,6 +32,7 @@ export function makeIrbRiskTool(runtime: IrbRuntime) {
       '',
       'Vulnerable groups, minors, prisoners, pregnant women, cognitive impairment, deception, sensitive topics, invasive procedures, biological samples, genetic data, human challenge, gene therapy and automated decisions each raise the level and add the corresponding safeguard. Advisory only — the ethics committee decides.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       vulnerableGroups: FLAG,
       minors: FLAG,
@@ -55,7 +56,8 @@ export function makeIrbRiskTool(runtime: IrbRuntime) {
         return [{ type: 'text', text: `irb_risk: ${result.risk.level}${result.risk.factors.length === 0 ? '' : ` — ${result.risk.factors.join(', ')}`}; ${result.risk.safeguards.length} safeguard(s) advised` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'irb_risk aborted' } }
       if (args !== undefined && (typeof args !== 'object' || args === null || Array.isArray(args))) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass risk flags as an object' } }
       }

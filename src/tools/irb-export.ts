@@ -33,6 +33,7 @@ export function makeIrbExportTool(runtime: IrbRuntime) {
       '',
       'Combines the irb_check analysis (item table with locators/advice) and, when supplied, the irb_risk assessment (factors and safeguards). The export states that it is a checklist, not an approval.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       analysis: { type: 'json', required: true, description: 'The analysis from irb_check.' },
       risk: { type: 'json', description: 'The risk result from irb_risk.' },
@@ -46,7 +47,8 @@ export function makeIrbExportTool(runtime: IrbRuntime) {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'irb_export cancelled' } }
       if (typeof args !== 'object' || args === null) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass the analysis object from irb_check' } }
       }
