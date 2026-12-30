@@ -14,6 +14,7 @@ import { IrbRuntime, type EvidencePort } from './runtime.ts'
 import { makeIrbCheckTool } from './tools/irb-check.ts'
 import { makeIrbExportTool } from './tools/irb-export.ts'
 import { makeIrbRiskTool } from './tools/irb-risk.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'irb'
@@ -42,8 +43,8 @@ export { makeIrbExportTool } from './tools/irb-export.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('irb')
   if (!resolved.enabled) {
