@@ -1,66 +1,87 @@
 # dsh-irb
 
-[![npm version](https://img.shields.io/npm/v/dsh-irb?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-irb)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-irb?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-irb?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**18-item pre-submission ethics checklist, structured advisory risk levels with safeguards, and Markdown/SARIF 2.1.0 export for DeepSeek Harness.**
 
-**Ethics-application pre-submission checklist for DeepSeek Harness: 18-item keyword checklist covering consent, risks, confidentiality, vulnerable groups, and biosafety, plus advisory risk levels, safeguards, REP v1 evidence, and Markdown/SARIF exports.**
+![dsh-irb real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-irb-tool-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Try This First
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> Run `irb_check` on `ethics-draft.md`, evaluate study risks with `irb_risk` for human survey participants, and list any missing required items.
+
+## Overview
+
+`dsh-irb` helps researchers assemble complete ethics/IRB application packages before committee submission. It screens draft text against an 18-item starter keyword checklist with character locators, evaluates 13 structured risk flags into an advisory risk level with concrete safeguards, records optional REP v1 evidence, and exports Markdown and SARIF 2.1.0 checklists.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install `dsh-research-core` and `dsh-irb` into your DeepSeek Harness profile:
 
 ```bash
-dsh plugin --profile <name> add dsh-irb
+dsh plugin --profile <name> add dsh-research-core dsh-irb
 ```
 
-2. Verify the plugin is mounted:
+Run `irb_check` on your ethics application (`.md`/`.txt`), evaluate study risk factors with `irb_risk`, and export a submission-ready Markdown + SARIF summary with `irb_export`.
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-irb'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-irb' -Context 0,4
-```
+## Core Capabilities
 
-3. Uninstall anytime:
+- **18-Item Ethics Checklist (`irb_check`)**: Checks protocol title, PI/contact, purpose, design, participants/eligibility, recruitment, informed consent, assent for minors, risks, benefits, confidentiality/data protection, vulnerable groups, compensation, conflicts of interest, data retention, dissemination, animal ethics (3Rs), and biosafety/human samples.
+- **Advisory Risk & Safeguard Mapping (`irb_risk`)**: Maps 13 structured flags (vulnerable groups, minors, prisoners, pregnancy, cognitive impairment, deception, sensitive topics, invasive procedures, biological samples, genetic data, human challenge, gene therapy, automated decisions) to an advisory risk level and required safeguards.
+- **Markdown, SARIF 2.1.0 & REP v1 Export (`irb_export`)**: Combines item tables, advisory risk summaries, and safeguards into Markdown and SARIF 2.1.0; missing optional items are marked `skipped` (`not_applicable`), never `pass`.
 
-```bash
-dsh plugin --profile <name> remove dsh-irb
-```
+## How It Works
 
-### Try this first after install
+![dsh-irb checklist and risk workflow](docs/assets/dsh-irb-flow-v5-light.svg)
 
-> Use dsh-irb to run a quick dry-run check on my current workspace and summarize the results.
+1. `irb_check` reads inline text or a local workspace file inside `workspaceRoot` and locates each of the 18 checklist items with character offsets.
+2. `irb_risk` evaluates caller-supplied boolean risk flags and attaches specific safeguard recommendations.
+3. `irb_export` renders the combined Markdown and SARIF 2.1.0 report, with optional REP v1 persistence.
 
-### Install from DSH Desktop Marketplace
+## Commands, Tools & UI
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+| Tool | Purpose |
+| --- | --- |
+| `irb_check` | Checks 18 ethics-application items with character locators and gap advice |
+| `irb_risk` | Computes an advisory risk level and concrete safeguards from 13 structured risk flags |
+| `irb_export` | Exports item tables, risk tables, and safeguards as Markdown and SARIF 2.1.0 |
 
-## Capabilities
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+All 13 risk-flag safeguard mappings, `persist` privacy settings, character caps, and error codes are documented in [docs/configuration.md](docs/configuration.md).
 
-## Permissions & Security Boundary
+## Security Boundaries, Permissions & Known Limitations
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+- **Personal data notice**: With `persist: true` (default), checked application text is stored under `root` as REP evidence; set `persist: false` if your draft contains sensitive personal data that must not be stored.
+- **Offline & read-only**: Never modifies application files, makes zero network requests, and treats application text strictly as data.
+- **Starter checklist only**: Not an IRB/IACUC approval or legal advice; keyword presence does not judge ethical adequacy, and DOCX/PDF files should be converted to `.md`/`.txt` first (or extracted via `dsh-doc-anchor`).
+
+## Compatibility
+
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+
+## Extensions & Advanced Usage
+
+- **Pair with `dsh-dmp` and `dsh-dataset-card`**: Align confidentiality, retention, and de-identification statements across your ethics application, Data Management Plan, and Datasheet.
+
+## FAQ
+
+**Does `irb_risk` classify my study as exempt or minimal risk officially?**
+No. The risk level is strictly advisory and must be confirmed by your institutional IRB/IACUC committee.
+
+**Why are missing optional items marked `skipped` instead of `pass`?**
+Marking absent optional items as `skipped` (`not_applicable`) keeps the audit trail honest rather than inflating pass counts.
+
+## Ecosystem & Interoperability
+
+`dsh-irb` integrates with `dsh-research-core`, `dsh-dmp`, `dsh-dataset-card`, `dsh-grant-cn`, and `dsh-academic-workbench`. See the full plugin family in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm build
 ```
 
-Released under the Apache-2.0 License.
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.
